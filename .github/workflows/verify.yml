@@ -1,0 +1,25 @@
+name: Verify Workflow Status
+
+on:
+  # যখনই 'main' ব্রাঞ্চে কোনো কোড পুশ করা হবে, তখনই এটি চলবে।
+  push:
+    branches: [ "main" ]
+
+  # এটি আপনাকে GitHub-এর Actions ট্যাব থেকে ম্যানুয়ালি Workflow টি চালু করতে দেবে।
+  workflow_dispatch:
+
+jobs:
+  check-status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Checkout Code
+        uses: actions/checkout@v4
+        
+      - name: 2. Print Repository Information
+        run: |
+          echo "This workflow is running on the ${{ github.ref_name }} branch."
+          echo "Current Repository: ${{ github.repository }}"
+          echo "Workflow was triggered by: ${{ github.event_name }}"
+          
+      - name: 3. Success Message
+        run: echo "Workflow successfully configured and completed the job!"
